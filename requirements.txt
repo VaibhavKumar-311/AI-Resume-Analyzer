@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+python-dotenv
+PyPDF2
+python-docx
+reportlab
+groq
+Werkzeug

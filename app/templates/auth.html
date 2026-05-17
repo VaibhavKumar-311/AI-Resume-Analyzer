@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer Pro – {{ 'Login' if mode == 'login' else 'Register' }}</title>
+    <meta name="description" content="Sign in to AI Resume Analyzer Pro – Boost your ATS score and get hired faster with AI-powered resume analysis.">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-body">
+
+    <!-- Animated Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="auth-wrapper">
+
+        <!-- ===== LEFT PANEL – Branding & Features ===== -->
+        <div class="auth-left d-none d-lg-flex">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>ResumeAI<span class="brand-pro">Pro</span></span>
+                </div>
+
+                <div class="typing-container">
+                    <span class="typing-prefix">We help you </span>
+                    <span class="typing-text" id="typingText"></span>
+                    <span class="typing-cursor">|</span>
+                </div>
+
+                <p class="brand-sub">The #1 AI-powered platform to beat ATS filters, land more interviews, and get hired faster.</p>
+
+                <!-- Feature Cards Grid -->
+                <div class="feature-grid">
+                    <div class="feat-card">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <div>
+                            <div class="feat-title">ATS Resume Scoring</div>
+                            <div class="feat-desc">Real-time ATS compatibility score</div>
+                        </div>
+                    </div>
+                    <div class="feat-card">
+                        <i class="fa-solid fa-microchip"></i>
+                        <div>
+                            <div class="feat-title">AI Skill Detection</div>
+                            <div class="feat-desc">Auto-detect gaps & strengths</div>
+                        </div>
+                    </div>
+                    <div class="feat-card">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <div>
+                            <div class="feat-title">Improvement Tips</div>
+                            <div class="feat-desc">Actionable AI-driven suggestions</div>
+                        </div>
+                    </div>
+                    <div class="feat-card">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <div>
+                            <div class="feat-title">Job Matching</div>
+                            <div class="feat-desc">Smart JD-to-resume alignment</div>
+                        </div>
+                    </div>
+                    <div class="feat-card">
+                        <i class="fa-solid fa-key"></i>
+                        <div>
+                            <div class="feat-title">Keyword Optimization</div>
+                            <div class="feat-desc">Embed missing power keywords</div>
+                        </div>
+                    </div>
+                    <div class="feat-card">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <div>
+                            <div class="feat-title">Recruiter Insights</div>
+                            <div class="feat-desc">Know what recruiters look for</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RIGHT PANEL – Auth Forms ===== -->
+        <div class="auth-right">
+            <div class="auth-card">
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="auth-alert" id="authAlert">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ message }}
+                            <button class="auth-alert-close" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Tab Toggle -->
+                <div class="auth-tabs" role="tablist">
+                    <button class="auth-tab {% if mode == 'login' %}active{% endif %}" id="tab-login" onclick="switchTab('login')" aria-selected="{{ 'true' if mode == 'login' else 'false' }}">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+                    </button>
+                    <button class="auth-tab {% if mode == 'register' %}active{% endif %}" id="tab-register" onclick="switchTab('register')" aria-selected="{{ 'true' if mode == 'register' else 'false' }}">
+                        <i class="fa-solid fa-user-plus"></i> Register
+                    </button>
+                    <div class="tab-slider" id="tabSlider"></div>
+                </div>
+
+                <!-- ===== LOGIN FORM ===== -->
+                <div class="auth-form-panel {% if mode == 'login' %}active{% endif %}" id="panel-login">
+                    <div class="form-header">
+                        <h1 class="form-title">Welcome Back</h1>
+                        <p class="form-subtitle">Sign in to your AI workspace</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('auth.login') }}" id="loginForm" novalidate>
+
+                        <div class="input-group-modern">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" name="email" id="loginEmail" class="modern-input" placeholder=" " required autocomplete="email">
+                            <label class="floating-label" for="loginEmail">Email Address</label>
+                        </div>
+
+                        <div class="input-group-modern">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" name="password" id="loginPassword" class="modern-input" placeholder=" " required autocomplete="current-password">
+                            <label class="floating-label" for="loginPassword">Password</label>
+                            <button type="button" class="eye-toggle" onclick="togglePassword('loginPassword', this)" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn" id="loginBtn">
+                            <span class="btn-text"><i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In</span>
+                            <span class="btn-loader d-none"><i class="fa-solid fa-spinner fa-spin"></i> Signing in…</span>
+                        </button>
+
+                    </form>
+
+                    <p class="switch-hint">Don't have an account? <a href="#" onclick="switchTab('register'); return false;" class="switch-link">Create one free</a></p>
+                </div>
+
+                <!-- ===== REGISTER FORM ===== -->
+                <div class="auth-form-panel {% if mode == 'register' %}active{% endif %}" id="panel-register">
+                    <div class="form-header">
+                        <h1 class="form-title">Get Started Free</h1>
+                        <p class="form-subtitle">Create your AI Resume account</p>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('auth.register') }}" id="registerForm" novalidate>
+
+                        <div class="input-group-modern">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" name="username" id="regUsername" class="modern-input" placeholder=" " required autocomplete="username">
+                            <label class="floating-label" for="regUsername">Full Name</label>
+                        </div>
+
+                        <div class="input-group-modern">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" name="email" id="regEmail" class="modern-input" placeholder=" " required autocomplete="email">
+                            <label class="floating-label" for="regEmail">Email Address</label>
+                        </div>
+
+                        <div class="input-group-modern">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" name="password" id="regPassword" class="modern-input" placeholder=" " required autocomplete="new-password" oninput="updateStrength(this.value)">
+                            <label class="floating-label" for="regPassword">Password</label>
+                            <button type="button" class="eye-toggle" onclick="togglePassword('regPassword', this)" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <!-- Password Strength Meter -->
+                        <div class="strength-meter" id="strengthMeter">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <p class="strength-label" id="strengthLabel"></p>
+
+                        <button type="submit" class="auth-submit-btn" id="registerBtn">
+                            <span class="btn-text"><i class="fa-solid fa-rocket"></i> Create Account</span>
+                            <span class="btn-loader d-none"><i class="fa-solid fa-spinner fa-spin"></i> Creating…</span>
+                        </button>
+
+                    </form>
+
+                    <p class="switch-hint">Already have an account? <a href="#" onclick="switchTab('login'); return false;" class="switch-link">Sign in here</a></p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

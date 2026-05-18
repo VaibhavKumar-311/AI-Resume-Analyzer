@@ -41,7 +41,6 @@ The application analyzes uploaded resumes using AI, calculates an ATS (Applicant
 
 ## AI Integration
 - Groq API
-- Llama 3.3 70B Model
 
 ## PDF Generation
 - ReportLab
@@ -56,15 +55,12 @@ AI-Resume-Analyzer/
 ├── app/
 │   ├── auth/
 │   ├── resume/
+|   ├── models/
 │   ├── static/
 │   ├── templates/
-│   │
-│   ├── __init__.py
-│
-├── instance/
 │
 ├── .env
-├── app.py
+├── index.py
 ├── config.py
 ├── requirements.txt
 ├── README.md

@@ -142,8 +142,8 @@ def download_report():
         return redirect(url_for("resume.dashboard"))
 
     # Put temporary file under instances or absolute system temp
-    base_dir = os.path.abspath(os.path.dirname(__file__))
-    pdf_path = os.path.join(base_dir, "resume_report.pdf")
+    import tempfile
+    pdf_path = os.path.join(tempfile.gettempdir(), "resume_report.pdf")
 
     try:
         create_pdf_report(pdf_path, analysis, questions)

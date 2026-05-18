@@ -11,9 +11,10 @@ class Config:
         "SECRET_KEY"
     )
 
-    SQLALCHEMY_DATABASE_URI = (
-        "sqlite:///database.db"
-    )
+    if os.environ.get("VERCEL"):
+        SQLALCHEMY_DATABASE_URI = "sqlite:////tmp/database.db"
+    else:
+        SQLALCHEMY_DATABASE_URI = "sqlite:///database.db"
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 

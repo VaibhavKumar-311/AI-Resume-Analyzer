@@ -9,10 +9,7 @@ class Config:
 
     SECRET_KEY = os.getenv("SECRET_KEY")
 
-    if os.environ.get("VERCEL"):
-        DB_PATH = "/tmp/database.db"
-    else:
-        DB_PATH = os.path.join(BASE_DIR, "instance", "database.db")
+    DB_PATH = os.path.join(BASE_DIR, "database.db")
 
     SQLALCHEMY_DATABASE_URI = "sqlite:///" + DB_PATH
 
